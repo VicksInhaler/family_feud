@@ -26,7 +26,7 @@
 </div>
 </main>
 <main id="preliminaryView" hidden>
-<header><div class="eyebrow">RETRO FAMILY FEUD</div><h1>QUICK FIRE!</h1><p>Answer first. Earn your category pick.</p></header>
+<header><div class="eyebrow">RETRO FAMILY FEUD</div><h1>QUICK FIRE!</h1><p>One question. One answer.</p></header>
 <div class="pre-stage"><div class="pre-chip" id="preQuestionNumber">PRELIMINARY QUESTION</div><h2 id="preQuestionText">Waiting for the host…</h2><div class="pre-answer" id="preAnswer" aria-live="polite">?</div></div>
 </main>
 <main id="categoryView" hidden>
@@ -101,8 +101,6 @@ function showView(view,animate=true,allowWinner=false){
   pendingWinner=null;
   if(boardReady)boardFrame.contentWindow.postMessage({type:'retro-close-winner'},'*');
   if(!['landing','preliminary','categories','board','recap'].includes(view))return;
-  if(view==='categories'&&!latestState?.categoryUnlocked)view='preliminary';
-  if(view==='board'&&!allowWinner&&!latestState?.roundStarted)view='preliminary';
   if(view==='preliminary'&&!latestState?.preVisible)view='landing';
   currentView=view;
   transitionView(view,animate&&!['recap','preliminary','landing'].includes(view));
@@ -128,7 +126,7 @@ function renderPreliminary(state){
   const used=new Set(state.usedCategories||[]);
   cards.forEach((card,index)=>{
     const picked=used.has(index);
-    card.disabled=picked||!state.categoryUnlocked;
+    card.disabled=picked;
     card.classList.toggle('picked',picked);
     card.title=picked?'Already picked — reset the entire game to play again.':questions[index].cat;
   });
@@ -165,7 +163,7 @@ questions.forEach((q,index)=>{
   card.append(name);cards[index]=card;
   card.onclick=()=>{
     if(!window.opener||window.opener.closed){status.textContent='Open this Category Window using Show Categories in the host panel.';return}
-    if(!latestState?.categoryUnlocked){showView('preliminary');return}
+    if(!latestState){reconnectHost();return}
     if((latestState.usedCategories||[]).includes(index))return;
     awaitingCategory=true;
     status.textContent='';
@@ -186,7 +184,6 @@ window.addEventListener('message',e=>{
     const initial=!latestState;latestState=e.data.state;renderRecap(latestState);renderPreliminary(latestState);
     if(initial)showView(requestedView,false);
     else if(currentView==='preliminary'&&!latestState.preVisible)showView('landing',false);
-    else if(!awaitingCategory&&((currentView==='categories'&&!latestState.categoryUnlocked)||(currentView==='board'&&!latestState.roundStarted&&!winnerRequested)))showView('preliminary',false);
     return;
   }
   if(e.data?.type==='retro-category-rejected'){awaitingCategory=false;status.textContent=e.data.reason;return}

@@ -41,11 +41,11 @@ Keep winner.html in the same folder as index.html.
 PRELIMINARY QUESTIONS
 Edit preliminary-questions.js to change the one-answer questions shown before category selection.
 Each entry uses q for the question and a for its answer. The seven questions cycle in order.
-In the host panel, reveal the answer, then click Correct - Pick Category to unlock the cards.
-Selecting a category consumes the unlock and advances to the next preliminary question.
+Quick Fire is optional. In the host panel, show a question and reveal its answer, or click Go to Categories at any time.
+Selecting a category advances to the next preliminary question; no Quick Fire answer is required.
 Preliminary questions do not add points. Progress is saved, supports Undo, and clears on Reset Entire Game.
 QUICK FIRE LANDING
-Each Quick Fire starts with the Retro Family Feud logo. Use Show Question, then Reveal Answer, then Correct - Pick Category in the host panel.
+Each Quick Fire starts with the Retro Family Feud logo. Use Show Question, then Reveal Answer, or use Go to Categories at any time in the host panel.
 Use Quick Fire Landing to return to the logo and hide the current question/answer.
 
 ONE PICK PER CATEGORY
